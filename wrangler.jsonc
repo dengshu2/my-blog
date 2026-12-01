@@ -8,4 +8,5 @@
 		"not_found_handling": "404-page",
 	},
 	"routes": [{ "pattern": "blog.runningotter.com", "custom_domain": true }],
+	"previews": {},
 }
