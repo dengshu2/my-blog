@@ -66,6 +66,10 @@ async function fetchHeaderImages(appids) {
 	let fallbackCount = 0;
 
 	const entries = await mapConcurrent(appids, STORE_CONCURRENCY, async (appid) => {
+		const cached = previousHeaders.get(appid);
+		if (typeof cached === "string" && cached.startsWith("https://")) {
+			return [appid, cached];
+		}
 		try {
 			const json = await getJSON(`${STORE_BASE}?appids=${appid}&filters=basic`);
 			const headerImage = json?.[appid]?.data?.header_image;
@@ -77,7 +81,7 @@ async function fetchHeaderImages(appids) {
 		}
 
 		fallbackCount++;
-		return [appid, previousHeaders.get(appid)];
+		return [appid, cached];
 	});
 
 	if (fallbackCount > 0) {

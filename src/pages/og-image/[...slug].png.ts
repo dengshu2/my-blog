@@ -1,6 +1,6 @@
-import LxgwWenKai from "@/assets/lxgw-wenkai-gb2312.woff";
-import RobotoMonoBold from "@/assets/roboto-mono-700.ttf";
-import RobotoMono from "@/assets/roboto-mono-regular.ttf";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { getAllPosts } from "@/data/post";
 import { siteConfig } from "@/site-config";
 import { getFormattedDate } from "@/utils/date";
@@ -9,30 +9,36 @@ import type { APIContext, InferGetStaticPropsType } from "astro";
 import satori, { type SatoriOptions } from "satori";
 import { html } from "satori-html";
 
+const assetsDir = path.resolve(process.cwd(), "src/assets");
+const robotoMonoBuf = fs.readFileSync(path.join(assetsDir, "roboto-mono-regular.ttf"));
+const robotoMonoBoldBuf = fs.readFileSync(path.join(assetsDir, "roboto-mono-700.ttf"));
+const lxgwWenKaiBuf = fs.readFileSync(path.join(assetsDir, "lxgw-wenkai-gb2312.woff"));
+const ogCacheDir = path.resolve(process.cwd(), "node_modules/.astro/og-cache");
+
 const ogOptions: SatoriOptions = {
 	// debug: true,
 	fonts: [
 		{
-			data: Buffer.from(RobotoMono),
+			data: robotoMonoBuf,
 			name: "Roboto Mono",
 			style: "normal",
 			weight: 400,
 		},
 		{
-			data: Buffer.from(RobotoMonoBold),
+			data: robotoMonoBoldBuf,
 			name: "Roboto Mono",
 			style: "normal",
 			weight: 700,
 		},
-		// 中文字形回退（霞鹜文楷 GB2312 子集）；同一字重复用于常规/粗体
+		// 中文字形回退（霞鹜文楷 GB2312 子集）；同一 Buffer 复用于常规/粗体
 		{
-			data: Buffer.from(LxgwWenKai),
+			data: lxgwWenKaiBuf,
 			name: "LXGW WenKai",
 			style: "normal",
 			weight: 400,
 		},
 		{
-			data: Buffer.from(LxgwWenKai),
+			data: lxgwWenKaiBuf,
 			name: "LXGW WenKai",
 			style: "normal",
 			weight: 700,
@@ -88,8 +94,21 @@ export async function GET(context: APIContext) {
 		month: "long",
 		weekday: "long",
 	});
-	const svg = await satori(markup(title, postDate), ogOptions);
-	const png = new Resvg(svg).render().asPng();
+	const cacheKey = crypto
+		.createHash("sha256")
+		.update(`v1\0${title}\0${postDate}\0${siteConfig.title}\0${siteConfig.author}`)
+		.digest("hex")
+		.slice(0, 24);
+	const cachePath = path.join(ogCacheDir, `${cacheKey}.png`);
+	let png: Uint8Array;
+	if (fs.existsSync(cachePath)) {
+		png = fs.readFileSync(cachePath);
+	} else {
+		const svg = await satori(markup(title, postDate), ogOptions);
+		png = new Uint8Array(new Resvg(svg).render().asPng());
+		fs.mkdirSync(ogCacheDir, { recursive: true });
+		fs.writeFileSync(cachePath, png);
+	}
 	return new Response(new Uint8Array(png), {
 		// 静态构建时响应头不会生效，缓存策略见 public/_headers
 		headers: { "Content-Type": "image/png" },

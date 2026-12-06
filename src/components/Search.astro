@@ -61,6 +61,21 @@ import "@pagefind/default-ui/css/ui.css";
 		private dialog: HTMLDialogElement;
 		private dialogFrame: HTMLDivElement;
 		private openBtn: HTMLButtonElement;
+		private pagefindLoaded = false;
+
+		private ensurePagefind = async () => {
+			if (this.pagefindLoaded || import.meta.env.DEV) return;
+			this.pagefindLoaded = true;
+			const { PagefindUI } = await import("@pagefind/default-ui");
+			new PagefindUI({
+				baseUrl: import.meta.env.BASE_URL,
+				bundlePath: import.meta.env.BASE_URL.replace(/\/$/, "") + "/pagefind/",
+				element: "#cactus__search",
+				showImages: false,
+				showSubResults: true,
+			});
+			this.querySelector("input")?.focus();
+		};
 
 		closeModal = () => {
 			if (this.dialog.open) this.dialog.close();
@@ -88,6 +103,7 @@ import "@pagefind/default-ui/css/ui.css";
 
 		openModal = (event?: MouseEvent) => {
 			this.dialog.showModal();
+			void this.ensurePagefind();
 			this.querySelector("input")?.focus();
 			event?.stopPropagation();
 			window.addEventListener("click", this.onWindowClick);
@@ -112,20 +128,6 @@ import "@pagefind/default-ui/css/ui.css";
 		connectedCallback() {
 			// Listen for keyboard shortcut
 			window.addEventListener("keydown", this.onWindowKeydown);
-
-			// only add pagefind in production
-			if (import.meta.env.DEV) return;
-			const onIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1));
-			onIdle(async () => {
-				const { PagefindUI } = await import("@pagefind/default-ui");
-				new PagefindUI({
-					baseUrl: import.meta.env.BASE_URL,
-					bundlePath: import.meta.env.BASE_URL.replace(/\/$/, "") + "/pagefind/",
-					element: "#cactus__search",
-					showImages: false,
-					showSubResults: true,
-				});
-			});
 		}
 
 		disconnectedCallback() {

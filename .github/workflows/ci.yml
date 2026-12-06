@@ -32,6 +32,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Cache Astro image & OG build assets
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          key: astro-assets-${{ runner.os }}-${{ hashFiles('src/content/post/**', 'src/pages/og-image/**') }}
+          restore-keys: |
+            astro-assets-${{ runner.os }}-
+
       - name: Lint
         run: pnpm lint
 

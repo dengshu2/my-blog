@@ -30,24 +30,21 @@ jobs:
         with:
           node-version-file: .nvmrc
 
-      # 抓取脚本只用 Node 内置模块 + 全局 fetch，无需 pnpm install
-      - name: Fetch Steam data
+      # 抓取脚本只用 Node 内置模块 + 全局 fetch，无需 pnpm install；三路并行拉取
+      - name: Fetch external data in parallel
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
-        run: node scripts/fetch-steam.mjs
-
-      - name: Fetch NeoDB data
-        # 前面的抓取失败也继续：其余数据照常刷新，成功的部分照常提交，任务最终仍标红提醒
-        if: ${{ !cancelled() }}
-        env:
           NEODB_API_TOKEN: ${{ secrets.NEODB_API_TOKEN }}
-        run: node scripts/fetch-neodb.mjs
-
-      - name: Fetch PSN data
-        if: ${{ !cancelled() }}
-        env:
           PSN_NPSSO: ${{ secrets.PSN_NPSSO }}
-        run: node scripts/fetch-psn.mjs
+        run: |
+          set +e
+          node scripts/fetch-steam.mjs & P1=$!
+          node scripts/fetch-neodb.mjs & P2=$!
+          node scripts/fetch-psn.mjs   & P3=$!
+          wait $P1; R1=$?
+          wait $P2; R2=$?
+          wait $P3; R3=$?
+          exit $(( R1 || R2 || R3 ))
 
       - name: Commit & push if changed
         if: ${{ !cancelled() }}
