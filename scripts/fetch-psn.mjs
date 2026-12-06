@@ -47,10 +47,12 @@ const TIMEOUT_MS = 15_000;
 
 if (!NPSSO) keepExisting("缺少 PSN_NPSSO 环境变量");
 
-/** ISO 8601 时长（PT58H36M49S）-> 分钟 */
+/** ISO 8601 时长（PT58H36M49S / P2D / PT1H2M3.5S）-> 分钟 */
 function durationToMinutes(iso) {
-	const m = String(iso ?? "").match(/^P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);
-	if (!m) return 0;
+	const m = String(iso ?? "").match(
+		/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$/,
+	);
+	if (!m || (!m[1] && !m[2] && !m[3] && !m[4])) return 0;
 	const d = +(m[1] || 0);
 	const h = +(m[2] || 0);
 	const min = +(m[3] || 0);
@@ -74,7 +76,8 @@ async function getAccessToken() {
 		headers: { Cookie: `npsso=${NPSSO}` },
 		signal: AbortSignal.timeout(TIMEOUT_MS),
 	});
-	const code = new URL(authRes.headers.get("location") || "").searchParams.get("code");
+	const location = authRes.headers.get("location");
+	const code = location ? new URL(location).searchParams.get("code") : null;
 	if (!code) throw new Error("拿不到 authorization code（NPSSO 可能已过期）");
 
 	const tokenRes = await fetch(`${AUTH_BASE}/token`, {
@@ -178,7 +181,12 @@ try {
 
 	if (games.length === 0) keepExisting("没拉到任何游玩记录");
 
-	games.sort((a, b) => b.playtime - a.playtime); // 按游玩时长从多到少
+	games.sort(
+		(a, b) =>
+			b.playtime - a.playtime ||
+			a.name.localeCompare(b.name) ||
+			(a.platform ?? "").localeCompare(b.platform ?? ""),
+	); // 按游玩时长从多到少，同分稳定排序
 
 	const changed = writeIfChanged(OUT, { summary, games });
 	console.log(

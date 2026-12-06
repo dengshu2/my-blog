@@ -22,16 +22,28 @@ import rehypeExternalLinks from "rehype-external-links";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { rehypeLazyImages } from "./src/plugins/rehype-lazy-images";
 
-/** 从文章 frontmatter 读取 updatedDate / publishDate，作为站点地图的 lastmod */
-function readPostDates(dir: string) {
+/** 从文章 frontmatter 递归读取 updatedDate / publishDate，作为站点地图的 lastmod */
+function readPostDates(dir: string, prefix = "") {
 	const dates = new Map<string, string>();
-	for (const file of fs.readdirSync(dir)) {
-		if (!/\.mdx?$/.test(file)) continue;
-		const frontmatter = fs.readFileSync(`${dir}/${file}`, "utf8").split(/^---$/m)[1] ?? "";
+	for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+		const fullPath = `${dir}/${entry.name}`;
+		const relPath = prefix ? `${prefix}/${entry.name}` : entry.name;
+		if (entry.isDirectory()) {
+			for (const [k, v] of readPostDates(fullPath, relPath)) dates.set(k, v);
+			continue;
+		}
+		if (!/\.mdx?$/.test(entry.name)) continue;
+		const frontmatter = fs.readFileSync(fullPath, "utf8").split(/^---$/m)[1] ?? "";
 		const field = (name: string) =>
-			frontmatter.match(new RegExp(`^${name}:\\s*["']?([^"'\\n]+)`, "m"))?.[1];
-		const date = field("updatedDate") ?? field("publishDate");
-		if (date) dates.set(`/posts/${file.replace(/\.mdx?$/, "")}/`, new Date(date).toISOString());
+			frontmatter
+				.match(new RegExp(`^${name}:\\s*["']?([^"'\\n#]+)`, "m"))?.[1]
+				?.trim();
+		const rawDate = field("updatedDate") ?? field("publishDate");
+		if (!rawDate) continue;
+		const parsed = new Date(rawDate);
+		if (Number.isNaN(parsed.getTime())) continue;
+		const slug = relPath.replace(/\.mdx?$/, "").toLowerCase();
+		dates.set(`/posts/${slug}/`, parsed.toISOString());
 	}
 	return dates;
 }

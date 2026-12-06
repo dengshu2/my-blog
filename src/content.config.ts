@@ -25,14 +25,18 @@ const post = defineCollection({
 			publishDate: z
 				.string()
 				.or(z.date())
-				.transform((val) => new Date(val)),
+				.transform((val) => new Date(val))
+				.refine((d) => !Number.isNaN(d.getTime()), { message: "Invalid publishDate" }),
 			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
 			title: z.string().max(60),
 			updatedDate: z
 				.string()
 				.or(z.date())
 				.optional()
-				.transform((val) => (val ? new Date(val) : undefined)),
+				.transform((val) => (val ? new Date(val) : undefined))
+				.refine((d) => d === undefined || !Number.isNaN(d.getTime()), {
+					message: "Invalid updatedDate",
+				}),
 		}),
 });
 

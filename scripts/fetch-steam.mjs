@@ -98,7 +98,7 @@ try {
 
 	const games = (owned?.response?.games ?? [])
 		.map((g) => ({ appid: g.appid, name: g.name, playtime: g.playtime_forever }))
-		.sort((a, b) => b.playtime - a.playtime);
+		.sort((a, b) => b.playtime - a.playtime || a.appid - b.appid);
 
 	// 资料设为私密时 GetOwnedGames 会返回空——此时别用空数据覆盖好数据
 	if (games.length === 0) keepExisting("GetOwnedGames 返回空（资料是否设为私密？）");

@@ -163,15 +163,28 @@ for (const c of candidates) {
 		}
 		uuid = uuidFromUrl(match.url);
 	}
-	const existing = await getExistingMark(uuid).catch(() => null);
-	planned.push({
-		...c,
-		query: q,
-		matchTitle: match.display_title ?? match.title,
-		matchUrl: INSTANCE + match.url,
-		uuid,
-		existing,
-	});
+	let existing;
+	try {
+		existing = await getExistingMark(uuid);
+	} catch (e) {
+		failed.push({ ...c, query: q, reason: `读取已有标记失败（已跳过以防覆盖评分/短评）：${e.message}` });
+		await sleep(REQUEST_DELAY_MS);
+		continue;
+	}
+	const prevPlan = planned.find((p) => p.uuid === uuid);
+	if (prevPlan) {
+		if (!prevPlan.tags.includes(c.tag)) prevPlan.tags.push(c.tag);
+	} else {
+		planned.push({
+			...c,
+			tags: [c.tag],
+			query: q,
+			matchTitle: match.display_title ?? match.title,
+			matchUrl: INSTANCE + match.url,
+			uuid,
+			existing,
+		});
+	}
 	await sleep(REQUEST_DELAY_MS);
 }
 
@@ -184,7 +197,7 @@ for (const p of planned) {
 	console.log(
 		`[${p.hours}h ${p.source}] ${p.name}`,
 		`\n  → ${p.matchTitle}  ${p.matchUrl}`,
-		`\n  → ${existedNote}  + 将追加 tag: ${p.tag}\n`,
+		`\n  → ${existedNote}  + 将追加 tag: [${p.tags.join(",")}]\n`,
 	);
 }
 
@@ -206,7 +219,7 @@ let okCount = 0;
 const writeErrors = [];
 for (const p of planned) {
 	const existingTags = p.existing?.tags ?? [];
-	const mergedTags = existingTags.includes(p.tag) ? existingTags : [...existingTags, p.tag];
+	const mergedTags = [...new Set([...existingTags, ...p.tags])];
 	const body = {
 		shelf_type: p.existing?.shelf_type ?? "complete",
 		visibility: p.existing?.visibility ?? 0,

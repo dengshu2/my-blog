@@ -42,11 +42,19 @@ const ogOptions: SatoriOptions = {
 	width: 1200,
 };
 
+const escapeHtml = (s: string) =>
+	s
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&#39;");
+
 const markup = (title: string, pubDate: string) =>
 	html`<div tw="flex flex-col w-full h-full bg-[#1d1f21] text-[#c9cacc]">
 		<div tw="flex flex-col flex-1 w-full p-10 justify-center">
-			<p tw="text-2xl mb-6">${pubDate}</p>
-			<h1 tw="text-6xl font-bold leading-snug text-white">${title}</h1>
+			<p tw="text-2xl mb-6">${escapeHtml(pubDate)}</p>
+			<h1 tw="text-6xl font-bold leading-snug text-white">${escapeHtml(title)}</h1>
 		</div>
 		<div tw="flex items-center justify-between w-full p-10 border-t border-[#2bbc89] text-xl">
 			<div tw="flex items-center">
@@ -65,9 +73,9 @@ const markup = (title: string, pubDate: string) =>
 					></path>
 					<path d="M45.334 240 0 213.334v120L45.334 360V240Z" fill="#B04304"></path>
 				</svg>
-				<p tw="ml-3 font-semibold">${siteConfig.title}</p>
+				<p tw="ml-3 font-semibold">${escapeHtml(siteConfig.title)}</p>
 			</div>
-			<p>by ${siteConfig.author}</p>
+			<p>by ${escapeHtml(siteConfig.author)}</p>
 		</div>
 	</div>`;
 

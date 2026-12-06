@@ -7,10 +7,26 @@ import { render } from "astro:content";
 const site = import.meta.env.SITE;
 
 /** 把正文里的站内相对地址（/_astro/... 图片、/posts/... 链接）改成绝对地址，阅读器里才能打开 */
-function absolutizeUrls(html: string) {
-	return html.replace(/(\s(?:src|href|srcset)=")(\/(?!\/)[^"]*)"/g, (_, attr, path) => {
-		return `${attr}${new URL(path, site).href}"`;
-	});
+export function absolutizeUrls(html: string, baseSite: string = site) {
+	return html
+		.replace(/(\s(?:src|href)=")(\/(?!\/)[^"]*)"/g, (_, attr, path) => {
+			return `${attr}${new URL(path, baseSite).href}"`;
+		})
+		.replace(/(\ssrcset=")([^"]*)"/g, (_, attr, value) => {
+			const rewritten = value
+				.split(",")
+				.map((part: string) => {
+					const trimmed = part.trim();
+					if (!trimmed) return trimmed;
+					const [url, ...rest] = trimmed.split(/\s+/);
+					if (url && url.startsWith("/") && !url.startsWith("//")) {
+						return [new URL(url, baseSite).href, ...rest].join(" ");
+					}
+					return trimmed;
+				})
+				.join(", ");
+			return `${attr}${rewritten}"`;
+		});
 }
 
 export const GET = async () => {

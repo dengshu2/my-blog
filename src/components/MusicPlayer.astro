@@ -208,12 +208,13 @@ if (shareId) {
 		for (const line of lines) {
 			if (line.startsWith("#EXTINF:")) {
 				const comma = line.indexOf(",");
-				const duration = Number(line.slice(8, comma));
+				const rawDuration = comma >= 0 ? line.slice(8, comma) : line.slice(8);
+				const duration = Number(rawDuration);
 				const label = comma >= 0 ? line.slice(comma + 1).trim() : "";
 				const separator = label.indexOf(" - ");
 				pending = {
 					artist: separator >= 0 ? label.slice(0, separator).trim() : "未知歌手",
-					duration: Number.isFinite(duration) ? duration : 0,
+					duration: Number.isFinite(duration) && duration > 0 ? duration : 0,
 					title: separator >= 0 ? label.slice(separator + 3).trim() : label || "未知歌曲",
 				};
 				continue;

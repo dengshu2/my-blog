@@ -24,12 +24,17 @@ export function sortMDByDate(posts: CollectionEntry<"post">[]) {
 	});
 }
 
+const yearFormatter = new Intl.DateTimeFormat("en-US", {
+	year: "numeric",
+	timeZone: siteConfig.date.options.timeZone,
+});
+
 /** groups posts by year (based on option siteConfig.sortPostsByUpdatedDate), using the year as the key
  *  Note: This function doesn't filter draft posts, pass it the result of getAllPosts above to do so.
  */
 export function groupPostsByYear(posts: CollectionEntry<"post">[]) {
 	return posts.reduce<Record<string, CollectionEntry<"post">[]>>((acc, post) => {
-		const year = getPostSortDate(post).getFullYear();
+		const year = yearFormatter.format(getPostSortDate(post));
 		if (!acc[year]) {
 			acc[year] = [];
 		}
