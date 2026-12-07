@@ -19,8 +19,7 @@
 			const root = document.documentElement;
 			root.setAttribute("data-theme", newTheme);
 			const colorThemeMetaTag = document.querySelector("meta[name='theme-color']");
-			const bgColour = getComputedStyle(document.body).getPropertyValue("--theme-bg");
-			colorThemeMetaTag?.setAttribute("content", `hsl(${bgColour})`);
+			colorThemeMetaTag?.setAttribute("content", newTheme === "dark" ? "#1d1f21" : "#fafafa");
 			if (typeof localStorage !== "undefined") localStorage.setItem("theme", newTheme);
 		}
 

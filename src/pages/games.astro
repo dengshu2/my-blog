@@ -88,7 +88,7 @@ const { games, recent } = steam;
 								href={steamStoreUrl(g.appid)}
 								target="_blank"
 								rel="noreferrer"
-								class="group flex gap-4 rounded-xl border border-accent/10 bg-bgColor p-3 transition-colors hover:border-accent/30"
+								class="group flex flex-col gap-3 rounded-xl border border-accent/10 bg-bgColor p-3 transition-colors hover:border-accent/30 sm:flex-row sm:gap-4"
 							>
 								<img
 									src={steamHeader(g)}
@@ -96,7 +96,7 @@ const { games, recent } = steam;
 									loading="lazy"
 									width="184"
 									height="86"
-									class="h-[86px] w-[184px] shrink-0 rounded-md object-cover"
+									class="aspect-[460/215] w-full shrink-0 rounded-md object-cover sm:h-[86px] sm:w-[184px]"
 								/>
 								<div class="min-w-0">
 									<h3 class="truncate font-semibold text-accent-2 transition-colors group-hover:text-accent">

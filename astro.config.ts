@@ -20,6 +20,7 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeUnwrapImages from "rehype-unwrap-images";
 import { rehypeLazyImages } from "./src/plugins/rehype-lazy-images";
+import { rehypeWrapTables } from "./src/plugins/rehype-wrap-tables";
 
 /** 从文章 frontmatter 递归读取 updatedDate / publishDate，作为站点地图的 lastmod */
 function readPostDates(dir: string, prefix = "") {
@@ -124,6 +125,7 @@ export default defineConfig({
 				],
 				rehypeUnwrapImages,
 				rehypeLazyImages,
+				rehypeWrapTables,
 			],
 			remarkPlugins: [remarkMermaid, remarkReadingTime, remarkDirective, remarkAdmonitions],
 			remarkRehype: {

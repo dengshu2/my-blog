@@ -1129,9 +1129,21 @@ if (shareId) {
 		}
 
 		.music-player__toggle {
-			width: 3rem;
-			padding: 0.3rem;
+			width: 2.5rem;
+			height: 2.5rem;
+			padding: 0.25rem;
 			justify-content: center;
+			opacity: 0.85;
+		}
+
+		.music-player.is-open .music-player__toggle,
+		.music-player.is-playing .music-player__toggle {
+			opacity: 1;
+		}
+
+		.music-player__disc {
+			width: 1.9rem;
+			height: 1.9rem;
 		}
 
 		.music-player__wave {
