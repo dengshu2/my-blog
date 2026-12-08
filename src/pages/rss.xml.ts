@@ -63,7 +63,6 @@ export const GET = async () => {
 					]
 						.filter(Boolean)
 						.join(""),
-					categories: post.data.tags,
 					content: html,
 				};
 			}),

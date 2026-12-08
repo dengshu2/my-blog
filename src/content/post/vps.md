@@ -2,7 +2,6 @@
 title: "VPS 初始化配置指南"
 publishDate: "2025-03-07"
 description: "本文详细记录了 VPS 购买、系统配置、SSH 安全加固、Docker 环境搭建以及 Git 配置的完整流程"
-tags: ["vps", "服务器", "安全", "docker", "git"]
 ---
 
 中年男人的新玩具🐶。

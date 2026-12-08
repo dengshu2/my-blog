@@ -2,7 +2,6 @@
 title: "换了台新 Mac，聊聊我的开发环境迁移思路"
 publishDate: "2026-03-23"
 description: "一次完整的 macOS 开发环境迁移实践：从 Homebrew 统管到 iCloud 同步 dotfiles，分享可复用的迁移方法论和工具清单"
-tags: ["mac", "开发环境", "dotfiles", "homebrew", "效率"]
 ---
 
 上周换了台新 Mac，趁着还记得，把这次迁移的过程记录下来。

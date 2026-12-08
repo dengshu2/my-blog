@@ -2,15 +2,8 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-function removeDupsAndLowerCase(array: string[]) {
-	if (!array.length) return array;
-	const lowercaseItems = array.map((str) => str.toLowerCase());
-	const distinctItems = new Set(lowercaseItems);
-	return Array.from(distinctItems);
-}
-
 const post = defineCollection({
-	loader: glob({ base: "./src/content/post", pattern: "**/*.{md,mdx}" }),
+	loader: glob({ base: "./src/content/post", pattern: "**/*.md" }),
 	schema: ({ image }) =>
 		z.object({
 			coverImage: z
@@ -27,7 +20,6 @@ const post = defineCollection({
 				.or(z.date())
 				.transform((val) => new Date(val))
 				.refine((d) => !Number.isNaN(d.getTime()), { message: "Invalid publishDate" }),
-			tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
 			title: z.string().max(60),
 			updatedDate: z
 				.string()

@@ -2,7 +2,6 @@
 title: "数据仓库+AI（二）：从 ChatBI 到 MCP，我做了一个自然语言查询数仓的应用"
 publishDate: "2026-04-10"
 description: "回顾 vanna-ai 与 supersonic 两条 ChatBI 老路，再聊聊为什么 MCP + Claude Code 抽象出的 mcp-chat，才是当下最优雅的解法"
-tags: ["dw-ai", "mcp", "clickhouse", "chatbi", "claude-code", "llm"]
 ---
 
 ![从 ChatBI 老路到 MCP 新解：本文一图速览](https://img.runningotter.com/2026/04/362a650fd8a5061ce5870fdbfd64f91e.png)

@@ -2,7 +2,6 @@
 title: "从『做不到』到『一下午』：用 wx-cli 给群友画像"
 publishDate: "2026-04-19"
 description: "以一次『给群友做数据画像』的真实分析为主线，展示 wx-cli 如何把过去几乎无法完成的微信数据任务，变成一个下午能跑完的标准数据项目。"
-tags: ["wx-cli", "wechat", "cli", "data-analysis"]
 ---
 
 作为一个数据分析师，我一直有一个痒点：

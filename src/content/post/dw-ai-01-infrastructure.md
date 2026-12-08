@@ -2,7 +2,6 @@
 title: "数据仓库+AI（一）：在 VPS 上构建轻量级数据基础设施"
 publishDate: "2026-02-27"
 description: "作为系列的开篇，本文介绍如何在一台 VPS 上用 Docker 编排 Nginx、Vector、ClickHouse、PostgreSQL、Grafana 等服务，搭建一套完整的轻量级数据基础设施"
-tags: ["dw-ai", "docker", "clickhouse", "postgresql", "vector", "grafana", "nginx"]
 ---
 
 ## 这个系列在讲什么？

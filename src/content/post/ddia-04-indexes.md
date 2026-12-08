@@ -3,7 +3,6 @@ title: "精读 DDIA（四）：数据库为什么需要这么多种索引"
 publishDate: "2026-05-08"
 updatedDate: "2026-07-02"
 description: "从 B-tree、LSM-tree 到列存、倒排索引和向量索引：为什么数据库需要这么多种存储结构？拆解每种结构解决的查询场景及其读写权衡。"
-tags: ["ddia", "读书笔记", "数据系统", "存储引擎", "索引"]
 ---
 
 ![数据库索引结构总览](https://img.runningotter.com/2026/05/04468751339a3cd9250903518328cd48.png)

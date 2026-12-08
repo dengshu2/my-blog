@@ -43,7 +43,7 @@ This is an Astro blog (based on Astro Cactus theme) configured for Chinese conte
 - **Blog posts**: `src/content/post/*.md` or `.mdx`
 - **Post schema**: Defined in `src/content.config.ts`
   - Required: `title` (max 60), `description` (50-160 chars), `publishDate`
-  - Optional: `updatedDate`, `tags`, `coverImage`, `ogImage`, `draft`
+  - Optional: `updatedDate`, `coverImage`, `ogImage`, `draft`
 - **Post utilities**: `src/data/post.ts` - Functions for fetching, sorting, and filtering posts
 
 ### Configuration

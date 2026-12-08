@@ -1,12 +1,10 @@
 ---
-// Heavy inspiration taken from Astro Starlight -> https://github.com/withastro/starlight/blob/main/packages/starlight/components/Search.astro
-
 import "@pagefind/default-ui/css/ui.css";
 ---
 
 <site-search class="ms-auto" id="search">
 	<button
-		class="flex h-9 w-9 items-center justify-center rounded-md ring-zinc-400 transition-all hover:ring-2"
+		class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md ring-zinc-400 transition-all hover:ring-2"
 		aria-label="搜索"
 		data-open-modal
 		disabled
@@ -30,20 +28,33 @@ import "@pagefind/default-ui/css/ui.css";
 	</button>
 	<dialog
 		aria-label="搜索"
-		class="h-full max-h-full w-full max-w-full border border-zinc-400 bg-bgColor shadow backdrop:backdrop-blur sm:mx-auto sm:mb-auto sm:mt-16 sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"
+		class="h-full max-h-full w-full max-w-full bg-white text-textColor shadow-2xl ring-1 ring-black/5 backdrop:bg-black/30 backdrop:backdrop-blur-sm dark:bg-zinc-900 dark:ring-white/10 sm:mx-auto sm:mb-auto sm:mt-16 sm:h-max sm:max-h-[calc(100vh-8rem)] sm:min-h-[14rem] sm:w-[92%] sm:max-w-[44rem] sm:rounded-xl"
 	>
-		<div class="dialog-frame flex flex-col gap-4 p-6 pt-12 sm:pt-6">
-			<button
-				class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700"
-				data-close-modal>关闭</button
-			>
+		<div class="dialog-frame flex flex-col gap-3 p-5 sm:p-6">
+			<div class="flex justify-end">
+				<button
+					aria-label="关闭搜索"
+					class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-zinc-900 text-white transition-opacity hover:opacity-80 dark:bg-zinc-200 dark:text-zinc-900"
+					data-close-modal
+				>
+					<svg
+						aria-hidden="true"
+						class="h-4 w-4"
+						fill="none"
+						stroke="currentColor"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					>
+						<path d="M18 6L6 18M6 6l12 12"></path>
+					</svg>
+				</button>
+			</div>
 			{
 				import.meta.env.DEV ? (
-					<div class="mx-auto text-center">
-						<p>
-							Search is only available in production builds. <br />
-							Try building and previewing the site to test it out locally.
-						</p>
+					<div class="mx-auto py-8 text-center text-sm text-zinc-500">
+						<p>搜索仅在生产构建后可用，请运行 pnpm build &amp;&amp; pnpm preview 预览。</p>
 					</div>
 				) : (
 					<div class="search-container">
@@ -72,7 +83,17 @@ import "@pagefind/default-ui/css/ui.css";
 				bundlePath: import.meta.env.BASE_URL.replace(/\/$/, "") + "/pagefind/",
 				element: "#cactus__search",
 				showImages: false,
-				showSubResults: true,
+				showSubResults: false,
+				translations: {
+					placeholder: "搜索文章...",
+					clear_search: "清除",
+					load_more: "加载更多结果",
+					search_label: "搜索本站文章",
+					zero_results: "未找到与 [SEARCH_TERM] 相关的文章",
+					many_results: "[COUNT] 条搜索命中 [SEARCH_TERM]",
+					one_result: "1 条搜索命中 [SEARCH_TERM]",
+					searching: "正在搜索 [SEARCH_TERM]...",
+				},
 			});
 			this.querySelector("input")?.focus();
 		};
@@ -161,66 +182,122 @@ import "@pagefind/default-ui/css/ui.css";
 		--pagefind-ui-font: inherit;
 	}
 
+	#cactus__search {
+		--pagefind-ui-scale: 0.92;
+		--pagefind-ui-primary: var(--color-accent);
+		--pagefind-ui-text: var(--color-textColor);
+		--pagefind-ui-background: #ffffff;
+		--pagefind-ui-border: #e4e4e7;
+		--pagefind-ui-border-width: 1px;
+		--pagefind-ui-border-radius: 8px;
+	}
+
+	:root[data-theme="dark"] #cactus__search {
+		--pagefind-ui-background: #18181b;
+		--pagefind-ui-border: #3f3f46;
+	}
+
+	#cactus__search .pagefind-ui__search-input {
+		font-weight: 400;
+		font-size: 0.95rem;
+		padding-right: 4rem;
+		transition: border-color 0.15s ease;
+	}
+
+	#cactus__search .pagefind-ui__search-input:focus {
+		outline: none;
+		border-color: #a1a1aa;
+	}
+
+	:root[data-theme="dark"] #cactus__search .pagefind-ui__search-input:focus {
+		border-color: #71717a;
+	}
+
 	#cactus__search .pagefind-ui__search-clear {
-		width: calc(60px * var(--pagefind-ui-scale));
-		padding: 0;
 		background-color: transparent;
-		overflow: hidden;
+		color: #71717a;
+		font-size: 0.85rem;
+		font-weight: 400;
+		padding: 0 0.85rem;
+		cursor: pointer;
 	}
-	#cactus__search .pagefind-ui__search-clear:focus {
-		outline: 1px solid hsl(var(--theme-accent-2));
+
+	#cactus__search .pagefind-ui__search-clear:hover {
+		color: var(--color-textColor);
 	}
-	#cactus__search .pagefind-ui__search-clear::before {
-		content: "";
-		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' %3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'%3E%3C/path%3E%3C/svg%3E")
-			center / 60% no-repeat;
-		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='currentColor' %3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M6 18L18 6M6 6l12 12'%3E%3C/path%3E%3C/svg%3E")
-			center / 60% no-repeat;
-		background-color: hsl(var(--theme-accent));
-		display: block;
-		width: 100%;
-		height: 100%;
+
+	#cactus__search .pagefind-ui__message {
+		font-size: 0.8125rem;
+		font-weight: 400;
+		color: #71717a;
+		padding: 1rem 0 0.75rem;
+		border-bottom: 1px solid var(--pagefind-ui-border);
+	}
+
+	#cactus__search .pagefind-ui__results {
+		margin-top: 0;
 	}
 
 	#cactus__search .pagefind-ui__result {
 		border: 0;
+		border-bottom: 1px solid #f4f4f5;
+		padding: 1.15rem 0;
+	}
+
+	:root[data-theme="dark"] #cactus__search .pagefind-ui__result {
+		border-bottom-color: #27272a;
+	}
+
+	#cactus__search .pagefind-ui__result:last-of-type {
+		border-bottom: 0;
+	}
+
+	#cactus__search .pagefind-ui__result-title {
+		font-size: 1.02rem;
+		font-weight: 600;
+		line-height: 1.45;
 	}
 
 	#cactus__search .pagefind-ui__result-link {
-		background-size: 100% 6px;
-		background-position: bottom;
-		background-repeat: repeat-x;
-		background-image: linear-gradient(
-			transparent,
-			transparent 5px,
-			hsl(var(--theme-text)) 5px,
-			hsl(var(--theme-text))
-		);
+		background: none;
+		text-decoration: none;
+		color: var(--color-textColor);
+		transition: color 0.15s ease;
 	}
 
 	#cactus__search .pagefind-ui__result-link:hover {
+		color: var(--color-accent);
 		text-decoration: none;
-		background-image: linear-gradient(
-			transparent,
-			transparent 4px,
-			hsl(var(--theme-link)) 4px,
-			hsl(var(--theme-link))
-		);
+	}
+
+	#cactus__search .pagefind-ui__result-excerpt {
+		margin-top: 0.35rem;
+		font-size: 0.875rem;
+		line-height: 1.65;
+		color: #52525b;
+	}
+
+	:root[data-theme="dark"] #cactus__search .pagefind-ui__result-excerpt {
+		color: #a1a1aa;
 	}
 
 	#cactus__search mark {
-		color: hsl(var(--theme-quote));
-		background-color: transparent;
-		font-weight: 600;
+		background-color: #fef08a;
+		color: #18181b;
+		font-weight: 500;
+		border-radius: 3px;
+		padding: 0 2px;
 	}
-</style>
 
-<style>
-	#cactus__search {
-		--pagefind-ui-primary: hsl(var(--theme-accent));
-		--pagefind-ui-text: hsl(var(--theme-text));
-		--pagefind-ui-background: hsl(var(--theme-bg));
-		--pagefind-ui-border: #a1a1aa; /* zinc-400 */
-		--pagefind-ui-border-width: 1px;
+	:root[data-theme="dark"] #cactus__search mark {
+		background-color: rgba(250, 204, 21, 0.28);
+		color: #fef08a;
+	}
+
+	#cactus__search .pagefind-ui__button {
+		margin-top: 0.75rem;
+		font-size: 0.85rem;
+		font-weight: 500;
+		border-radius: 8px;
 	}
 </style>

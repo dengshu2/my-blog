@@ -28,7 +28,6 @@ export const GET: APIRoute = ({ props, site }) => {
 		`- Author: ${siteConfig.author}`,
 		`- Published: ${dateFormatter.format(post.data.publishDate)}`,
 		post.data.updatedDate ? `- Updated: ${dateFormatter.format(post.data.updatedDate)}` : null,
-		post.data.tags.length > 0 ? `- Tags: ${post.data.tags.join(", ")}` : null,
 	].filter(Boolean);
 
 	const markdown = [

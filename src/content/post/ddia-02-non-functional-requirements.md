@@ -2,7 +2,6 @@
 title: "精读 DDIA（二）：那些撞过的墙原来都有名字"
 publishDate: "2026-04-25"
 description: "DDIA 第 2 章笔记：从 Spark 数据倾斜、HDFS 配额、拉链表事故里读懂性能、可靠性、可扩展性、可维护性，以及贯穿其中的一条主线——所有「解决」都是成本转移。"
-tags: ["ddia", "读书笔记", "数据系统", "性能", "可靠性"]
 ---
 
 ![封面图](https://img.runningotter.com/2026/04/baa22f31412ed52386293e2f6b2b539d.png)

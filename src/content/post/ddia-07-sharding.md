@@ -2,7 +2,6 @@
 title: "精读 DDIA（七）：为什么一个倾斜的 key 能拖垮整座集群"
 publishDate: "2026-06-05"
 description: "DDIA 第 7 章笔记：从数据倾斜讲起，拆解分片的每个选择——范围 vs 哈希、热点与加盐、重平衡为什么不能用 mod N、请求路由。"
-tags: ["ddia", "读书笔记", "数据系统", "分片", "分布式系统"]
 ---
 
 ![分片：把一张大表拆开，分布到多台机器上](https://img.runningotter.com/2026/06/4e11b983f51e1ac55b5abde9f0e7fe8e.png)

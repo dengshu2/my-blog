@@ -57,8 +57,6 @@ export default defineConfig({
 		icon(),
 
 		sitemap({
-			// 标签页内容单薄，不进站点地图
-			filter: (page) => !new URL(page).pathname.startsWith("/tags/"),
 			serialize(item) {
 				const lastmod = postLastModified.get(new URL(item.url).pathname);
 				return lastmod ? { ...item, lastmod } : item;

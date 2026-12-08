@@ -2,7 +2,6 @@
 title: "精读 DDIA（一）：数据系统架构中的权衡"
 publishDate: "2026-04-15"
 description: "开读 Kleppmann DDIA 第 1 章：OLTP/OLAP 的裂缝、记录系统与派生数据、云与自建的四档光谱，以及单机为什么被长期低估。"
-tags: ["ddia", "读书笔记", "数据系统", "olap", "oltp"]
 ---
 
 ![DDIA 封面](https://img.runningotter.com/2026/10/2fd32a8b81723029a345d97e1fff4edd.jpg)

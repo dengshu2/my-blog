@@ -2,7 +2,6 @@
 title: "搞懂 Kerberos，以及为什么别再用 Spark Thrift Server"
 publishDate: "2026-03-27"
 description: "用通行证类比快速讲清 Kerberos 的几个核心概念，再说说 Spark Thrift Server 那套两段认证为什么已经落后，以及新项目为什么更该用 Spark 3.4 的 Spark Connect。"
-tags: ["kerberos", "spark", "data-engineering"]
 ---
 
 ## Kerberos 是什么

@@ -2,7 +2,6 @@
 title: "用 gws CLI 让 AI 直接操控 Google Workspace"
 publishDate: "2026-03-07"
 description: "安装一个命令行工具，让 AI 助手可以直接读写你的 Gmail、Drive、Calendar、Sheets，无需写任何代码。"
-tags: ["google-workspace", "ai", "cli", "自动化", "工具"]
 ---
 
 > 安装一个命令行工具，让 AI 助手可以直接读写你的 Gmail、Drive、Calendar、Sheets。

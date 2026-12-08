@@ -2,7 +2,6 @@
 title: "精读 DDIA（五）：为什么数据比代码活得久"
 publishDate: "2026-06-02"
 description: "DDIA 第 5 章笔记：从一次「明明没动下游」的线上事故讲起，理清向后/向前兼容、JSON 的大整数陷阱、Protobuf 字段号与 Avro 的读写 schema，以及数据在数据库、RPC、消息队列里如何编码流动——核心只有一句：数据比代码活得久。"
-tags: ["ddia", "读书笔记", "数据系统", "序列化", "schema 演进"]
 ---
 
 ![编码与演化：内存对象、字节流、新旧版本共存](https://img.runningotter.com/2026/06/b69812939b3c9fdbd04bbf3fe07d2fc8.png)

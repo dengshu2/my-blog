@@ -2,7 +2,6 @@
 title: "半小时上线一个 SQL 转换工具"
 publishDate: "2026-03-17"
 description: "发现了 sqlglot 这个宝藏项目，顺手用它搭了一个在线 SQL 格式化和方言转换工具 SQLForge，从动手到上线只花了半小时"
-tags: ["sqlglot", "sql", "data-engineering"]
 ---
 
 周二摸鱼时间，群友安利了一个 Python 项目叫 [sqlglot](https://github.com/tobymao/sqlglot)，看完 README 之后忍不住感叹：这玩意儿早该发现了。

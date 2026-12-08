@@ -3,7 +3,6 @@ title: "从零开始：订阅 Claude 会员并稳定使用 Claude Code 的完整
 publishDate: "2026-06-12"
 updatedDate: "2026-11-06"
 description: "面向完全小白的保姆级教程：从网络环境、谷歌账号到订阅支付，三步解决国内使用 Claude 和 Claude Code 的所有问题，附完整资源链接。"
-tags: ["claude", "claude-code", "ai", "教程", "网络"]
 ---
 
 > 这篇文章只解决一件事：让一个“完全没有经验”的人，从零开始，最终能在国内稳定地订阅和使用 Claude（包括 Claude Code）。这里存在着一个鸡生蛋和蛋生鸡的问题。第一步要靠你自己解决了。

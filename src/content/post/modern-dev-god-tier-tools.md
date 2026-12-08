@@ -2,7 +2,6 @@
 title: "我每天在用的三件开发工具：Mac M5、Typeless、Claude Code"
 publishDate: "2026-03-31"
 description: "不是评测，就是聊聊我自己天天在用的三样东西——MacBook Air M5、语音输入 Typeless、Claude Code Max，以及订阅时踩过的网络和支付坑。"
-tags: ["AI", "MacBook", "效率工具", "Claude"]
 ---
 
 这篇不是评测，也排不出什么榜。就是有人问我平时靠什么干活，我把这一年用下来真正离不开的三样东西写下来：一台 MacBook Air M5、一个叫 Typeless 的语音输入、还有 Claude Code Max。它们的共同点是，停一天我就会难受。

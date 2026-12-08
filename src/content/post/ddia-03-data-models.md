@@ -2,7 +2,6 @@
 title: "精读 DDIA（三）：数据模型与查询语言"
 publishDate: "2026-04-29"
 description: "DDIA 第 3 章笔记：从存一份 LinkedIn 简历切入，把关系、文档、图、事件溯源、DataFrame 五种数据模型串起来，最后回到所有建模的元问题——你把现实里的什么东西当作系统的「原子单位」。"
-tags: ["ddia", "读书笔记", "数据系统", "数据模型", "查询语言"]
 ---
 
 ![DDIA 封面](https://img.runningotter.com/2026/10/2fd32a8b81723029a345d97e1fff4edd.jpg)
