@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://blog.runningotter.com/sitemap-index.xml

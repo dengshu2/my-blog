@@ -3,18 +3,13 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import expressiveCode from "astro-expressive-code";
 import icon from "astro-icon";
-import robotsTxt from "astro-robots-txt";
-import webmanifest from "astro-webmanifest";
 import { defineConfig } from "astro/config";
 import { expressiveCodeOptions } from "./src/site.config";
-import { siteConfig } from "./src/site.config";
 
 // Remark plugins
 import { unified } from "@astrojs/markdown-remark";
-import remarkDirective from "remark-directive"; /* Handle ::: directives as nodes */
-import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* Add admonitions */
+import { remarkAdmonitions } from "./src/plugins/remark-admonitions"; /* GitHub alert (> [!NOTE] 等) */
 import { remarkMermaid } from "./src/plugins/remark-mermaid"; /* Convert mermaid blocks to raw HTML */
-import { remarkReadingTime } from "./src/plugins/remark-reading-time";
 
 // Rehype plugins
 import rehypeExternalLinks from "rehype-external-links";
@@ -69,47 +64,6 @@ export default defineConfig({
 				return lastmod ? { ...item, lastmod } : item;
 			},
 		}),
-		robotsTxt(),
-		webmanifest({
-			// See: https://github.com/alextim/astro-lib/blob/main/packages/astro-webmanifest/README.md
-			/**
-			 * required
-			 **/
-			name: siteConfig.title,
-			/**
-			 * optional
-			 **/
-			// short_name: "Astro_Cactus",
-			description: siteConfig.description,
-			lang: siteConfig.lang,
-			icon: "public/icon.svg", // the source for generating favicon & icons
-			icons: [
-				{
-					src: "icons/apple-touch-icon.png", // used in src/components/BaseHead.astro L:26
-					sizes: "180x180",
-					type: "image/png",
-				},
-				{
-					src: "icons/icon-192.png",
-					sizes: "192x192",
-					type: "image/png",
-				},
-				{
-					src: "icons/icon-512.png",
-					sizes: "512x512",
-					type: "image/png",
-				},
-			],
-			start_url: "/",
-			background_color: "#1d1f21",
-			theme_color: "#2bbc8a",
-			display: "standalone",
-			config: {
-				insertFaviconLinks: false,
-				insertThemeColorMeta: false,
-				insertManifestLink: false,
-			},
-		}),
 	],
 	markdown: {
 		// Astro 7 默认改用原生 Sätteri 管线；本站的自定义插件依赖 remark/rehype，
@@ -127,7 +81,7 @@ export default defineConfig({
 				rehypeLazyImages,
 				rehypeWrapTables,
 			],
-			remarkPlugins: [remarkMermaid, remarkReadingTime, remarkDirective, remarkAdmonitions],
+			remarkPlugins: [remarkMermaid, remarkAdmonitions],
 			remarkRehype: {
 				footnoteLabelProperties: {
 					className: [""],

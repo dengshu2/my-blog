@@ -94,8 +94,26 @@ import "@pagefind/default-ui/css/ui.css";
 		};
 
 		onWindowKeydown = (e: KeyboardEvent) => {
-			// check if it's the / key
-			if (e.key === "/" && !this.dialog.open) {
+			// Cmd/Ctrl + K: 切换搜索弹窗
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+				e.preventDefault();
+				if (this.dialog.open) {
+					this.closeModal();
+				} else {
+					this.openModal();
+				}
+				return;
+			}
+			// / 键：焦点不在可编辑控件内时打开搜索
+			if (e.key === "/" && !this.dialog.open && !e.metaKey && !e.ctrlKey && !e.altKey) {
+				const target = e.target as HTMLElement | null;
+				const isEditable =
+					target !== null &&
+					(target.isContentEditable ||
+						target.tagName === "INPUT" ||
+						target.tagName === "TEXTAREA" ||
+						target.tagName === "SELECT");
+				if (isEditable) return;
 				this.openModal();
 				e.preventDefault();
 			}

@@ -1,6 +1,7 @@
 ---
+import { getReadingTime } from "@/data/post";
 import { Image } from "astro:assets";
-import { render, type CollectionEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
 import FormattedDate from "../FormattedDate.astro";
 
 interface Props {
@@ -10,7 +11,7 @@ interface Props {
 const { content } = Astro.props;
 const { data } = content;
 
-const { remarkPluginFrontmatter } = await render(content);
+const minutesRead = getReadingTime(content.body);
 
 const dateTimeOptions: Intl.DateTimeFormatOptions = {
 	month: "long",
@@ -36,8 +37,7 @@ const dateTimeOptions: Intl.DateTimeFormatOptions = {
 </h1>
 <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
 	<p class="font-semibold">
-		<FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} /> /{" "}
-		{remarkPluginFrontmatter.minutesRead}
+		<FormattedDate date={data.publishDate} dateTimeOptions={dateTimeOptions} /> / {minutesRead}
 	</p>
 	{
 		data.updatedDate && (

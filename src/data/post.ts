@@ -68,3 +68,17 @@ export function getUniqueTagsWithCount(posts: CollectionEntry<"post">[]): [strin
 		),
 	].sort((a, b) => b[1] - a[1]);
 }
+
+/** 根据 Markdown 原文估算中英文混排阅读时长（中文 300 字/分，英文 200 词/分） */
+export function getReadingTime(body: string | undefined): string {
+	const text = (body ?? "")
+		.replace(/```[\s\S]*?```/g, " ")
+		.replace(/`[^`]*`/g, " ")
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+		.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+	const cjkChars = (text.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) ?? []).length;
+	const latinWords = (text.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ").match(/[A-Za-z0-9_]+/g) ?? [])
+		.length;
+	const minutes = cjkChars / 300 + latinWords / 200;
+	return `${Math.max(1, Math.round(minutes))} 分钟阅读`;
+}

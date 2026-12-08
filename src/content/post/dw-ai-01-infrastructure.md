@@ -169,9 +169,8 @@ ORDER BY (host, timestamp)           -- 按 host + 时间排序
 TTL timestamp + INTERVAL 90 DAY;     -- 90 天自动过期
 ```
 
-:::note
-`LowCardinality(String)` 是 ClickHouse 的一个小技巧——对于取值范围有限的字段（如 HTTP method 只有 GET/POST 等几种），用它可以大幅减少存储空间和提升查询性能。
-:::
+> [!NOTE]
+> `LowCardinality(String)` 是 ClickHouse 的一个小技巧——对于取值范围有限的字段（如 HTTP method 只有 GET/POST 等几种），用它可以大幅减少存储空间和提升查询性能。
 
 ### 路径二：MaterializedPostgreSQL 数据库同步
 
@@ -195,9 +194,8 @@ services:
       -c max_wal_senders=10          # WAL 发送进程数
 ```
 
-:::important
-`wal_level=logical` 是 MaterializedPostgreSQL 的硬性要求。如果你的 PostgreSQL 没有开启这个配置，同步会直接失败。同时需要确保同步用户有 `REPLICATION` 权限。
-:::
+> [!IMPORTANT]
+> `wal_level=logical` 是 MaterializedPostgreSQL 的硬性要求。如果你的 PostgreSQL 没有开启这个配置，同步会直接失败。同时需要确保同步用户有 `REPLICATION` 权限。
 
 然后在 ClickHouse 中创建一个 MaterializedPostgreSQL 数据库：
 

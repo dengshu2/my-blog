@@ -16,7 +16,7 @@ pnpm check        # Run Astro type checking only
 
 ## Content Writing Rules
 
-- **No bold text in articles**: 所有博客文章（`src/content/post/*.md` 或 `.mdx`）中禁止使用加粗写法（不要使用 `**...**` 或 `__...__`）。需要强调时改用其他方式，例如行内代码、引用块、admonition（`:::tip` 等）或重写句子结构。新增或编辑文章时必须遵守此规则，并在编辑现有文章时顺手移除已有的加粗。
+- **No bold text in articles**: 所有博客文章（`src/content/post/*.md`）中禁止使用加粗写法（不要使用 `**...**` 或 `__...__`）。需要强调时改用其他方式，例如行内代码、引用块、admonition（`> [!TIP]` 等）或重写句子结构。新增或编辑文章时必须遵守此规则，并在编辑现有文章时顺手移除已有的加粗。
 
 ### 写作理念（参考博客）
 
@@ -51,8 +51,8 @@ This is an Astro blog (based on Astro Cactus theme) configured for Chinese conte
 - **Astro config**: `astro.config.ts` - Integrations and markdown plugins
 
 ### Custom Remark Plugins
-- `src/plugins/remark-reading-time.ts` - Calculates reading time
-- `src/plugins/remark-admonitions.ts` - Supports `:::tip`, `:::note`, `:::important`, `:::caution`, `:::warning` blocks
+- `src/plugins/remark-admonitions.ts` - Supports GitHub alert blocks (`> [!TIP]`, `> [!NOTE]`, `> [!IMPORTANT]`, `> [!CAUTION]`, `> [!WARNING]`)
+- `src/plugins/remark-mermaid.ts` - Transforms `mermaid` code blocks into `<pre class="mermaid">`
 
 ### Key Integrations
 - **Pagefind**: Static search (built via postbuild script)

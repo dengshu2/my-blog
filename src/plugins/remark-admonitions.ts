@@ -1,105 +1,70 @@
 import type { AdmonitionType } from "@/types";
-import { type Properties, h as _h } from "hastscript";
-import type { Node, Paragraph as P, Parent, PhrasingContent, Root } from "mdast";
-import type { Directives, LeafDirective, TextDirective } from "mdast-util-directive";
-import { directiveToMarkdown } from "mdast-util-directive";
-import { toMarkdown } from "mdast-util-to-markdown";
-import { toString as mdastToString } from "mdast-util-to-string";
+import type { Blockquote, Paragraph, Root } from "mdast";
 import type { Plugin } from "unified";
 import { visit } from "unist-util-visit";
 
-// @astrojs/mdx 8 不再向全局暴露 mdast-util-to-hast 的 Data 扩展，在此显式声明供 rehype 转换使用
 declare module "mdast" {
 	interface Data {
 		hName?: string | undefined;
-		hProperties?: Properties | undefined;
+		hProperties?: Record<string, string | string[]> | undefined;
 	}
 }
 
-// Supported admonition types
-const Admonitions = new Set<AdmonitionType>(["tip", "note", "important", "caution", "warning"]);
+const ALERT_MARKER_RE = /^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\](?:[ \t]+([^\n]+))?(?:\n|$)/i;
 
-/** Checks if a string is a supported admonition type. */
-function isAdmonition(s: string): s is AdmonitionType {
-	return Admonitions.has(s as AdmonitionType);
-}
-
-/** Checks if a node is a directive. */
-function isNodeDirective(node: Node): node is Directives {
-	return (
-		node.type === "containerDirective" ||
-		node.type === "leafDirective" ||
-		node.type === "textDirective"
-	);
-}
-
-/**
- * From Astro Starlight:
- * Transforms directives not supported back to original form as it can break user content and result in 'broken' output.
- */
-function transformUnhandledDirective(
-	node: LeafDirective | TextDirective,
-	index: number,
-	parent: Parent,
-) {
-	const textNode = {
-		type: "text",
-		value: toMarkdown(node, { extensions: [directiveToMarkdown()] }),
-	} as const;
-	if (node.type === "textDirective") {
-		parent.children[index] = textNode;
-	} else {
-		parent.children[index] = {
-			children: [textNode],
-			type: "paragraph",
-		};
-	}
-}
-
-/** From Astro Starlight: Function that generates an mdast HTML tree ready for conversion to HTML by rehype. */
-// biome-ignore lint/suspicious/noExplicitAny: 该节点经 hName/hProperties 直接映射为 HTML，children 混合块级与行内节点，Paragraph 类型无法表达
-function h(el: string, attrs: Properties = {}, children: any[] = []): P {
-	const { properties, tagName } = _h(el, attrs);
+// biome-ignore lint/suspicious/noExplicitAny: 节点经 hName/hProperties 直接映射为 HTML，children 混合块级与行内节点
+function h(tagName: string, properties: Record<string, string | string[]>, children: any[]): Paragraph {
 	return {
 		children,
-		data: { hName: tagName, hProperties: properties } as P["data"],
+		data: { hName: tagName, hProperties: properties },
 		type: "paragraph",
 	};
 }
 
+/**
+ * 将 GitHub 风格的告警引用块（> [!NOTE]、> [!TIP]、> [!IMPORTANT]、> [!WARNING]、> [!CAUTION]）
+ * 转换为带 .aside 样式的 <aside> 元素，保持 Markdown 源码在 GitHub 和编辑器中原生可读。
+ */
 export const remarkAdmonitions: Plugin<[], Root> = () => (tree) => {
-	visit(tree, (node, index, parent) => {
-		if (!parent || index === undefined || !isNodeDirective(node)) return;
-		if (node.type === "textDirective" || node.type === "leafDirective") {
-			transformUnhandledDirective(node, index, parent);
-			return;
+	visit(tree, "blockquote", (node: Blockquote, index, parent) => {
+		if (!parent || index === undefined) return;
+		const firstParagraph = node.children[0];
+		if (firstParagraph?.type !== "paragraph") return;
+		const firstChild = firstParagraph.children[0];
+		if (firstChild?.type !== "text") return;
+
+		const match = firstChild.value.match(ALERT_MARKER_RE);
+		const rawType = match?.[1];
+		if (!match || !rawType) return;
+
+		const admonitionType = rawType.toLowerCase() as AdmonitionType;
+		const title = match[2]?.trim() || admonitionType;
+		const rest = firstChild.value.slice(match[0].length);
+
+		if (rest.length > 0) {
+			firstChild.value = rest;
+		} else {
+			firstParagraph.children.shift();
+			if (firstParagraph.children[0]?.type === "break") {
+				firstParagraph.children.shift();
+			}
 		}
 
-		const admonitionType = node.name;
-		if (!isAdmonition(admonitionType)) return;
-
-		let title: string = admonitionType;
-		let titleNode: PhrasingContent[] = [{ type: "text", value: title }];
-
-		// Check if there's a custom title
-		const firstChild = node.children[0];
-		if (
-			firstChild?.type === "paragraph" &&
-			firstChild.data &&
-			"directiveLabel" in firstChild.data &&
-			firstChild.children.length > 0
-		) {
-			titleNode = firstChild.children;
-			title = mdastToString(firstChild.children);
-			// The first paragraph contains a custom title, we can safely remove it.
-			node.children.splice(0, 1);
+		if (firstParagraph.children.length === 0) {
+			node.children.shift();
 		}
 
 		// Do not change prefix to AD, ADM, or similar, adblocks will block the content inside.
-		const aside = h("aside", { "aria-label": title, class: `aside aside-${admonitionType}` }, [
-			h("p", { class: "aside-title", "aria-hidden": "true" }, [...titleNode]),
-			h("div", { class: "aside-content" }, node.children),
-		]);
+		const aside = h(
+			"aside",
+			{ "aria-label": title, className: ["aside", `aside-${admonitionType}`] },
+			[
+				h("p", { "aria-hidden": "true", className: ["aside-title"] }, [
+					{ type: "text", value: title },
+				]),
+				h("div", { className: ["aside-content"] }, node.children),
+			],
+		);
 
 		parent.children[index] = aside;
 	});
