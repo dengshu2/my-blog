@@ -24,6 +24,8 @@ export interface SiteMeta {
 	articleModified?: string | undefined;
 	/** 不希望被搜索引擎收录的页面（如 404） */
 	noindex?: boolean;
+	/** 对应的纯 Markdown 版本路径（用于 <link rel="alternate" type="text/markdown">） */
+	markdownUrl?: string | undefined;
 	description?: string;
 	ogImage?: string | undefined;
 	title: string;

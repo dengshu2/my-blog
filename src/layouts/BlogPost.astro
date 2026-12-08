@@ -6,11 +6,18 @@ import Masthead from "@/components/blog/Masthead.astro";
 
 import BaseLayout from "./Base.astro";
 
-interface Props {
-	post: CollectionEntry<"post">;
+interface PostNavItem {
+	id: string;
+	title: string;
 }
 
-const { post } = Astro.props;
+interface Props {
+	nextPost?: PostNavItem | undefined;
+	post: CollectionEntry<"post">;
+	prevPost?: PostNavItem | undefined;
+}
+
+const { nextPost, post, prevPost } = Astro.props;
 const {
 	data: { description, ogImage, publishDate, title, updatedDate },
 	id,
@@ -18,18 +25,69 @@ const {
 const socialImage = ogImage ?? `/og-image/${id}.png`;
 const articleDate = publishDate.toISOString();
 const articleModified = updatedDate?.toISOString();
+const markdownUrl = `/posts/${id}.md`;
 ---
 
-<BaseLayout meta={{ articleDate, articleModified, description, ogImage: socialImage, title }}>
+<BaseLayout
+	meta={{ articleDate, articleModified, description, markdownUrl, ogImage: socialImage, title }}
+>
 	<article class="wrap-break-word" data-pagefind-body>
 		<div id="blog-hero"><Masthead content={post} /></div>
 		<div
-			class="prose prose-cactus dark:prose-invert prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-accent sm:prose-headings:before:content-['#'] sm:prose-th:before:content-none mt-12 max-w-none"
+			class="prose prose-cactus dark:prose-invert prose-headings:font-semibold prose-headings:text-accent-2 mt-12 max-w-none"
 		>
 			<slot />
 		</div>
+		{
+			(prevPost || nextPost) && (
+				<nav
+					aria-label="上下篇导航"
+					class="mt-14 grid grid-cols-1 gap-4 border-t border-zinc-200/80 pt-6 text-sm sm:grid-cols-2 dark:border-zinc-800"
+				>
+					<div>
+						{prevPost && (
+							<a
+								class="group flex flex-col gap-1 transition-colors hover:text-accent"
+								href={`/posts/${prevPost.id}/`}
+							>
+								<span class="text-xs text-zinc-500 dark:text-zinc-400">← 上一篇</span>
+								<span class="font-medium leading-snug">{prevPost.title}</span>
+							</a>
+						)}
+					</div>
+					<div class="sm:text-end">
+						{nextPost && (
+							<a
+								class="group flex flex-col gap-1 transition-colors hover:text-accent sm:items-end"
+								href={`/posts/${nextPost.id}/`}
+							>
+								<span class="text-xs text-zinc-500 dark:text-zinc-400">下一篇 →</span>
+								<span class="font-medium leading-snug">{nextPost.title}</span>
+							</a>
+						)}
+					</div>
+				</nav>
+			)
+		}
 		<Comments />
 	</article>
+
+	<image-lightbox>
+		<dialog
+			aria-label="图片预览"
+			class="m-auto max-h-[92vh] max-w-[94vw] cursor-zoom-out overflow-visible bg-transparent p-0 outline-none backdrop:bg-black/75 backdrop:backdrop-blur-xs"
+		>
+			<figure class="flex flex-col items-center gap-2">
+				<img
+					alt=""
+					class="max-h-[86vh] max-w-[94vw] rounded-lg object-contain shadow-2xl"
+					src=""
+				/>
+				<figcaption class="hidden max-w-[80vw] text-center text-xs text-zinc-200"></figcaption>
+			</figure>
+		</dialog>
+	</image-lightbox>
+
 	<back-to-top>
 		<button
 			aria-label="回到顶部"
@@ -75,7 +133,52 @@ const articleModified = updatedDate?.toISOString();
 		}
 	}
 
+	class ImageLightbox extends HTMLElement {
+		private dialog?: HTMLDialogElement;
+		private img?: HTMLImageElement;
+		private caption?: HTMLElement;
+
+		private readonly onArticleClick = (event: MouseEvent) => {
+			const target = event.target;
+			if (!(target instanceof HTMLImageElement)) return;
+			if (!target.closest("article .prose") || target.closest("a")) return;
+			if (!this.dialog || !this.img || !this.caption) return;
+
+			this.img.src = target.currentSrc || target.src;
+			this.img.alt = target.alt;
+			const altText = target.alt.trim();
+			if (altText) {
+				this.caption.textContent = altText;
+				this.caption.classList.remove("hidden");
+			} else {
+				this.caption.textContent = "";
+				this.caption.classList.add("hidden");
+			}
+			this.dialog.showModal();
+		};
+
+		private readonly onDialogClick = () => {
+			this.dialog?.close();
+		};
+
+		connectedCallback() {
+			this.dialog = this.querySelector<HTMLDialogElement>("dialog") ?? undefined;
+			this.img = this.querySelector<HTMLImageElement>("img") ?? undefined;
+			this.caption = this.querySelector<HTMLElement>("figcaption") ?? undefined;
+			document.addEventListener("click", this.onArticleClick);
+			this.dialog?.addEventListener("click", this.onDialogClick);
+		}
+
+		disconnectedCallback() {
+			document.removeEventListener("click", this.onArticleClick);
+			this.dialog?.removeEventListener("click", this.onDialogClick);
+		}
+	}
+
 	if (!customElements.get("back-to-top")) {
 		customElements.define("back-to-top", BackToTop);
+	}
+	if (!customElements.get("image-lightbox")) {
+		customElements.define("image-lightbox", ImageLightbox);
 	}
 </script>
