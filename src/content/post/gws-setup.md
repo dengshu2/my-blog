@@ -1,6 +1,7 @@
 ---
 title: "用 gws CLI 让 AI 直接操控 Google Workspace"
 publishDate: "2026-03-07"
+updatedDate: "2026-12-09"
 description: "安装一个命令行工具，让 AI 助手可以直接读写你的 Gmail、Drive、Calendar、Sheets，无需写任何代码。"
 ---
 
@@ -28,6 +29,8 @@ description: "安装一个命令行工具，让 AI 助手可以直接读写你�
 - 内置 100+ Agent Skills（SKILL.md 文件），教 LLM 怎么用这些命令
 
 > ⚠️ 注意：这不是 Google 官方产品，虽然代码托管在 googleworkspace 组织下。
+>
+> **2026-12-09 后续备注**：上面这句话后来一语成谶——项目作者 Justin Poehnelt（原 Google Workspace 开发者关系团队成员）在 `gws` 爆火并登顶 Hacker News 后，因内部合规与路线冲突被 Google 解雇（离开后联合创立了 Helen's Foundry 并担任 CTO），Google 则转而推进自己的官方 Workspace CLI 方案。另外，现在像 Antigravity 这类 AI 助手已经直接提供官方的 Gmail / Google Drive 插件，如果只是想让 AI 操控个人 Workspace，优先用官方内置集成即可，不必再单独折腾手动 OAuth。
 
 ---
 
