@@ -1,14 +1,21 @@
 {
-	"updatedAt": "2026-12-10T10:04:07.792Z",
+	"updatedAt": "2026-12-14T09:45:51.871Z",
 	"profile": {
 		"username": "runningOtter",
 		"url": "https://neodb.social/users/runningOtter/"
 	},
-	"total": 514,
+	"total": 515,
 	"categories": [
 		{
 			"category": "movie",
 			"items": [
+				{
+					"title": "The Nice Guys",
+					"cover": "https://neodb.social/m/movie/2021/09/1738ae4919-55ba-4a68-847e-f19e4baab0fd.jpg",
+					"url": "https://neodb.social/movie/4LQJKcPHTKosVugdcz8zTx",
+					"rating": 6,
+					"markedAt": "2026-12-14T03:21:06.854Z"
+				},
 				{
 					"title": "Look Back",
 					"cover": "https://neodb.social/m/item/doubanmovie/2024/08/06/71c12e16-49c9-4ea8-bc7c-13626acc4ce2.jpg",
@@ -2970,7 +2977,7 @@
 				},
 				{
 					"title": "Jaadugar: A Witch in Mongolia",
-					"cover": "https://neodb.social/m/item/doubanmovie/2026/07/06/3bbdb55d-ebf7-4561-9626-02d6adf6f9ba.webp",
+					"cover": "https://neodb.social/m/item/tv/2026/12/13/04c33e79-44e9-45dd-9d7e-6fec4724135c.jpeg",
 					"url": "https://neodb.social/tv/season/2MT1k6byNBUhoFlfSmt5X0",
 					"rating": 9,
 					"markedAt": "2026-10-17T02:21:59.947Z"
@@ -3589,7 +3596,7 @@
 				},
 				{
 					"title": "Assassin's Creed II",
-					"cover": "https://neodb.social/m/item/doubangame/2024/07/16/6afe9061-32f6-471e-b79b-6bff0df24db6.jpg",
+					"cover": "https://neodb.social/m/item/igdb/2026/12/13/0462a646-e894-4e3f-b5c9-44105c9801c8.jpg",
 					"url": "https://neodb.social/game/3770TDGb3K7fZ22fiEnLNM",
 					"rating": 10,
 					"markedAt": "2020-02-01T06:42:13Z"
