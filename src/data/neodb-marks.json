@@ -1,14 +1,21 @@
 {
-	"updatedAt": "2026-12-17T01:59:02.318Z",
+	"updatedAt": "2026-12-19T00:58:16.153Z",
 	"profile": {
 		"username": "runningOtter",
 		"url": "https://neodb.social/users/runningOtter/"
 	},
-	"total": 516,
+	"total": 517,
 	"categories": [
 		{
 			"category": "movie",
 			"items": [
+				{
+					"title": "F1 The Movie",
+					"cover": "https://neodb.social/m/item/movie/2026/02/14/67fa96f0-1daf-4bd0-b358-ac7755b73d74.jpeg",
+					"url": "https://neodb.social/movie/3pzmdXn8JRf4xIulfvb9Ef",
+					"rating": 10,
+					"markedAt": "2026-12-18T13:33:40.225Z"
+				},
 				{
 					"title": "Conclave",
 					"cover": "https://neodb.social/m/item/movie/2024/10/28/13dfbfcd-c252-4f40-96da-aabdade67aee.jpg",
