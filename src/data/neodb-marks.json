@@ -1,14 +1,21 @@
 {
-	"updatedAt": "2026-12-19T00:58:16.153Z",
+	"updatedAt": "2026-12-20T00:17:35.736Z",
 	"profile": {
 		"username": "runningOtter",
 		"url": "https://neodb.social/users/runningOtter/"
 	},
-	"total": 517,
+	"total": 518,
 	"categories": [
 		{
 			"category": "movie",
 			"items": [
+				{
+					"title": "Ex Machina",
+					"cover": "https://neodb.social/m/movie/2021/09/1586332d5f-11a6-492d-b23c-a5975202d03a.jpg",
+					"url": "https://neodb.social/movie/1PTPW7gaGHUqneHLKAZgn9",
+					"rating": 8,
+					"markedAt": "2026-12-19T10:47:11.605Z"
+				},
 				{
 					"title": "F1 The Movie",
 					"cover": "https://neodb.social/m/item/movie/2026/02/14/67fa96f0-1daf-4bd0-b358-ac7755b73d74.jpeg",
